@@ -1,0 +1,290 @@
+# 2. A first controller and view
+
+* Checkout branch afterhandson1
+* In layout.cshtml we link the app with our template:
+
+```
+<div class="container-fluid" ng-app="EventPlanner">
+    @RenderBody()
+</div>
+```
+
+* In Content/app/eventplanner.js we create our app module:
+
+```
+var eventplanner = angular.module("EventPlanner", []);
+```
+
+* don't forget to include this file in your _layout.cshtml page.
+
+* in detail.cshtml we indicate we want to use a angular controller and we indicate all fiels we want to link to our model:
+
+```
+<div ng-controller="DetailEvenementCtrl">
+    <h1>{{evenement.titel}}</h1>
+    <div class="well">
+        <h2>Detail</h2>
+        <input type="hidden" ng-model="evenement.id"/>
+        <div class="form-group">
+            <label>Eigenaar: </label>
+            {{evenement.eigenaar}}
+        </div>
+        <div class="form-group">
+            <label>Omschrijving:</label>
+            <textarea class="form-control" rows="10">{{evenement.omschrijving}}</textarea>
+        </div>
+
+        <div class="form-group">
+            <input type="checkbox" ng-model="evenement.muziekVergunning" />
+            <span>Muziek?</span>
+        </div>
+        <button type="submit" class="btn btn-success" ng-click="detailEvenementOpslaan()">Omschrijving opslaan</button>
+    </div>
+
+    <div class="well">
+        <h2>Dagen</h2>
+        <ul ng-repeat="reservatieDatum in evenement.reservatieData">
+            <li>{{reservatieDatum}}</li>
+        </ul>
+    </div>
+</div>
+```
+
+* in content/app/eventplanner.js we create our controller with a static model:
+
+```
+var eventplanner = angular.module("EventPlanner", []);
+
+eventplanner.controller('DetailEvenementCtrl', function ($scope) {
+    $scope.evenement = {
+        titel: "titel van het evenement",
+        id: 123,
+        eigenaar: 'de eigenaar',
+        omschrijving: 'een vreed lange omschrijving van je yada dada',
+        muziekVergunning: true,
+        reservatieData: ["21/10/1980", "30/5/2015", "27/8/2015"]
+    };
+    $scope.detailEvenementOpslaan = function () {
+        
+    };
+});
+```
+
+* Since our view doesn't use anything anymore from our controller action, we alter this:
+
+```
+        public ActionResult Detail(int Id)
+        {
+            return View(Id);
+        }
+```
+
+* The detail.cshtml page now has a different model type:
+
+```
+@model Int32
+```
+
+* we initialise our controller with this model:
+
+```
+	<div ng-controller="DetailEvenementCtrl" ng-init="init(@Model)">
+```
+
+* in our angular controller, we add a reference to the $http module:
+
+```
+	eventplanner.controller('DetailEvenementCtrl', function ($scope, $http) { //... and the rest
+```
+
+* and we provide an init method on our scope:
+
+```
+    $scope.init = function(evenementId) {
+        $http.get('/api/Reservatie/GetReservatieData', { params: { EvenementId: evenementId } })
+            .success(function (data) {
+                $scope.evenement = data.Evenement;
+            })
+            .error(function() {
+                alert("something went wrong");
+        });
+    }
+```
+
+* This gives no results, since we use different casing in our JavaScript and .Net code. To solve this, we add the following to the WebApiConfig.Register method:
+
+```
+	config.Formatters.JsonFormatter.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
+````
+
+* This gives a better result. Now we only need to alter our reservatiedata.
+
+```
+<div ng-controller="detailEvenementCtrl" ng-init="init(@Model)">
+    <h1>{{evenement.titel}}</h1>
+    <div class="well">
+        <h2>Detail</h2>
+        <input type="hidden" ng-model="evenement.id"/>
+        <div class="form-group">
+            <label>Eigenaar: </label>
+            {{evenement.eigenaar}}
+        </div>
+        <div class="form-group">
+            <label>Omschrijving:</label>
+            <textarea class="form-control" rows="10">{{evenement.omschrijving}}</textarea>
+        </div>
+
+        <div class="form-group">
+            <input type="checkbox" ng-model="evenement.muziekVergunning" />
+            <span>Muziek?</span>
+        </div>
+        <button type="submit" class="btn btn-success" ng-click="detailEvenementOpslaan">Omschrijving opslaan</button>
+    </div>
+
+    <div class="well">
+        <h2>Dagen</h2>
+        <ul ng-repeat="reservatieDatum in evenement.reservatieData track by $index">
+            <li>{{reservatieDatum | date : 'dd-MM-yyyy'}}</li>
+        </ul>
+    </div>
+</div>
+```
+
+```
+$scope.init = function (evenementId) {
+	$http.get('/api/Reservatie/GetReservatieData', { params: { EvenementId: evenementId } })
+		.success(function (data) {
+			$scope.evenement = data.evenement;
+			$scope.evenement.reservatieData = data.reservatieData;
+		})
+		.error(function() {
+			alert("something went wrong");
+	});
+};
+```
+
+* In fact, it's not really clean to make http requests directly from our controller:
+
+```
+eventplanner.controller('DetailEvenementCtrl', function ($scope, reservatieSvc) {
+    $scope.evenement = { };
+
+    $scope.detailEvenementOpslaan = function () {
+        
+    };
+
+    $scope.init = function (evenementId) {
+        reservatieSvc.getReservatieData(evenementId).then(function(data) {
+            $scope.evenement = data.evenement;
+            $scope.evenement.reservatieData = data.reservatieData;
+        });
+    };
+});
+
+eventplanner.factory('reservatieSvc', function($http, $q) {
+    return {
+        getReservatieData: function (evenementId) {
+            var dfd = $q.defer();
+            $http.get('/api/Reservatie/GetReservatieData', { params: { EvenementId: evenementId } })
+                .success(dfd.resolve)
+                .error(function () {
+                    alert("something went wrong");
+                });
+            return dfd.promise;
+        }
+    }
+});
+```
+
+* ok, this works, now we want to save our changes:
+
+```
+	detailsEvenementOpslaan: function(evenement) {
+		$http.post("/api/Reservatie/OmschrijvingAanpassen", evenement)
+			.success(function () { })
+			.error(function() {
+				alert("someting went wrong");
+		});
+	}
+		
+    $scope.detailEvenementOpslaan = function (evenement) {
+        reservatieSvc.detailsEvenementOpslaan(evenement);
+    };
+```
+
+```
+	[HttpPost]
+	public ActionResult OmschrijvingAanpassen(BasisDataReservatieAanpassenCommand command)
+	{
+		using (var ctx = new EvenementEntities())
+		{
+			var evenement = (from e in ctx.Evenementen
+							  where e.Id == command.Id
+							  select e).Single();
+			var reservatieData =
+				ctx.Periodes.Where(p => p.EvenementId == evenement.Id).SelectMany(p => p.Dagen).Select(d => d.Datum).ToList();
+
+			if (!ModelState.IsValid)
+			{
+				return new HttpStatusCodeResult(HttpStatusCode.NotAcceptable);
+			}
+
+			evenement.Omschrijving = command.Omschrijving;
+			evenement.MuziekVergunning = command.MuziekVergunning; // deze prop moet veranderd worden
+
+			ctx.SaveChanges();
+
+			return new HttpStatusCodeResult(HttpStatusCode.Accepted);
+		}
+	}
+```
+
+* This works as well, but it would be nice if we'd get a nice toastr message instead of the JavaScript alert:
+
+```
+eventplanner.value('toastr', toastr);
+eventplanner.factory('notifier', function (toastr) {
+    toastr.options = {
+        "closeButton": false,
+        "debug": false,
+        "newestOnTop": false,
+        "progressBar": false,
+        "positionClass": "toast-top-right",
+        "preventDuplicates": false,
+        "onclick": null,
+        "showDuration": "300",
+        "hideDuration": "1000",
+        "timeOut": "5000",
+        "extendedTimeOut": "1000",
+        "showEasing": "swing",
+        "hideEasing": "linear",
+        "showMethod": "fadeIn",
+        "hideMethod": "fadeOut"
+    };
+    return {
+        notify: function (msg) {
+            toastr["success"](msg, "");
+        },
+        error: function (msg) {
+            toastr["error"](msg, "");
+        }
+    }
+});
+```
+
+* Now we can use notifer everywhere instead of alert.
+* There's one more problem:FOUC (flash of unstyled content). Let's get rid of this: 
+
+* Add a custom.less file with in it:
+
+```
+[ng\:cloak], [ng-cloak], .ng-cloak {
+  display: none !important;
+}
+```
+
+* And now use the ng-cloak attribute at 'smart' places.
+
+* we can also remove the last remaining input type hidden, since this data is present on our model.
+
+* There might still be a caching issue in IE, but this will be solved in the next handson.
