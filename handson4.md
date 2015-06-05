@@ -1,6 +1,7 @@
 3. directives
 ---------------
 
+* checkout startpuntlab4
 * Directives are markers you can put on a DOM element, which let you add specific behaviour. We'll start with a simple build-in directive ng-checked:
 
 ```
@@ -96,6 +97,7 @@ eventplanner.controller('PeriodeCtrl', function ($scope) {
 });
 ```
 
+* Take a look at the result.
 * Now we can add the second calendar:
 
 ```
@@ -177,7 +179,7 @@ eventplanner.run(function($rootScope) {
 });
 ```
 
-* Another cool directive you will find in bootstrap ui, is the typeahead directive:
+* Another cool directive you will find in bootstrap ui, is the typeahead directive. We will use this to start looking for straten:
 
 ```
 <div class="form-group" ng-controller="StratenCtrl">
@@ -208,7 +210,7 @@ eventplanner.controller('StratenCtrl', function ($scope, $http) {
 });
 ```
 
-* That is almost too easy!
+* Look at the result in your browser: That is almost too easy!
 
 * Now, try and add the following functionality: once someone clicks the 'plus' button of the stratendropdown, I want the selected street added in a list of streets in my periodeCtrl. 
 * Once you have this, add functionality to remove streets from your list of streets.
@@ -290,7 +292,7 @@ eventplanner.controller('StratenCtrl', function ($scope, $http) {
 });
 ```
 
-* You can now turn the datepickers on the Home/Index page to angular datepickers as well (don't forget to add the ng-app directive:
+* You can now turn the datepickers on the Home/Index page to angular datepickers as well:
 
 ```
 <div class="well">
