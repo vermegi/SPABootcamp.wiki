@@ -157,7 +157,7 @@ $scope.init = function (evenementId) {
 	$http.get('/api/Reservatie/GetReservatieData', { params: { EvenementId: evenementId } })
 		.success(function (data) {
 			$scope.evenement = data.evenement;
-			$scope.evenement.reservatieData = data.reservatieData;
+			$scope.reservatieData = data.reservatieData;
 		})
 		.error(function() {
 			alert("something went wrong");
