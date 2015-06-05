@@ -1,5 +1,4 @@
-3. directives
----------------
+# 4. directives
 
 * checkout startpuntlab4
 * Directives are markers you can put on a DOM element, which let you add specific behaviour. We'll start with a simple build-in directive ng-checked:
