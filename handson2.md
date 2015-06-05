@@ -178,7 +178,7 @@ eventplanner.controller('DetailEvenementCtrl', function ($scope, reservatieSvc) 
     $scope.init = function (evenementId) {
         reservatieSvc.getReservatieData(evenementId).then(function(data) {
             $scope.evenement = data.evenement;
-            $scope.evenement.reservatieData = data.reservatieData;
+            $scope.reservatieData = data.reservatieData;
         });
     };
 });
