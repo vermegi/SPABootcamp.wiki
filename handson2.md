@@ -198,6 +198,8 @@ eventplanner.factory('reservatieSvc', function($http, $q) {
 });
 ```
 
+(for more info on the $q provider, take a look at https://docs.angularjs.org/api/ng/service/$q and https://github.com/kriskowal/q)
+
 * ok, this works, now we want to save our changes:
 
 ```
