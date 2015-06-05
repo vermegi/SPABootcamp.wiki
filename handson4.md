@@ -393,6 +393,12 @@ gulp
 <script src="~/Content/lib/angularmoment/angular-moment.min.js"></script>
 ```
 
+*For smart-table to work, you need to add it to your application:
+
+```
+var eventplanner = angular.module("EventPlanner", ['ui.bootstrap', 'smart-table']);
+```
+
 * We can now alter our table, so it gets its data by using smart-table:
 
 ```
@@ -479,6 +485,7 @@ eventplanner.controller('ReservatiesCtrl', function ($scope, reservatieSvc) {
         }
 ```
 
+* This should give you a nice result.
 * Once a date changes in the datepickers we want to see the new data in our table:
 
 ```
