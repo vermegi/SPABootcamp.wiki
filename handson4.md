@@ -325,10 +325,18 @@ eventplanner.controller('StratenCtrl', function ($scope, $http) {
 bower install angular-smart-table
 ```
 
+* we will also install angular moment, to get some fancy datetime handling (http://momentjs.com/ and https://github.com/urish/angular-moment)
+
+```
+bower install angular-moment --save
+```
+
 * in our gulp file:
 
 ```
-"smarttable": "angular-smart-table/dist/*.js"
+"smarttable": "angular-smart-table/dist/*.js",
+"moment": "moment/min/*.js*/", 
+"angularmoment": "angular-moment/angular*.js"
 ```
 
 * now run gulp
@@ -339,7 +347,56 @@ gulp
 
 * include the generated js file in your _layout.cshtml.
 
-//TODO: afwerken
+```
+<script src="~/Content/lib/smarttable/smart-table.min.js"></script>
+<script src="~/Content/lib/moment/moment-with-locales.min.js"></script>
+<script src="~/Content/lib/angularmoment/angular-moment.min.js"></script>
+```
+
+* We can now alter our table, so it gets its data by using smart-table:
+
+```
+    <div>
+        <table st-table="rowCollection" class="table table-striped" st-pipe="callServer">
+            <thead>
+                <tr>
+                    <th class="col-md-2">Datum</th>
+                    <th class="col-md-4">Titel</th>
+                    <th class="col-md-2">Locaties</th>
+                    <th class="col-md-2">Eigenaar</th>
+                    <th class="col-md-2">Datum Beslissing</th>
+                </tr>
+            </thead>
+            <tbody ng-show="!isLoading">
+
+                <tr ng-repeat="row in rowCollection">
+                    <td>{{row.reservatiedatum | date : 'dd-MM-yyyy'}}</td>
+                    <td><a href="reservatie/Detail/{{row.id}}">{{row.titel}}</a></td>
+                    <td>{{row.straten}}</td>
+                    <td>{{row.eigenaar}}</td>
+                    <td>{{row.datumBeslissing | date : 'dd-MM-yyyy'}}</td>
+                </tr>
+            </tbody>
+            <tbody ng-show="isLoading">
+                <tr>
+                    <td colspan="5" class="text-center">Bezig met laden ... </td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td class="text-center" st-pagination="" st-items-by-page="10" colspan="5"></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+```
+
+* Don't forget to add a ng-controller directive to the top div of the page:
+
+```
+<div class="col-sm-12 col-md-12 main" ng-controller="ReservatiesCtrl">
+```
+
 
 
 //TODO: van stratenCtrl custom directive maken???
