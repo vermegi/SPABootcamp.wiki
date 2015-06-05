@@ -17,7 +17,7 @@ var eventplanner = angular.module("EventPlanner", []);
 
 * don't forget to include this file in your _layout.cshtml page.
 
-* in detail.cshtml we indicate we want to use a angular controller and we indicate all fiels we want to link to our model:
+* in detail.cshtml we indicate we want to use an angular controller and we indicate all fields we want to link to our model:
 
 ```
 <div ng-controller="DetailEvenementCtrl">
