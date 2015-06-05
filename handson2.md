@@ -70,7 +70,9 @@ eventplanner.controller('DetailEvenementCtrl', function ($scope) {
 });
 ```
 
-* Since our view doesn't use anything anymore from our controller action, we alter this:
+* You can try this out by running the application. You should be able to see the evenement details if you go to the details page.
+
+* Since our view doesn't use anything anymore from our controller action, we will now alter this:
 
 ```
         public ActionResult Detail(int Id)
