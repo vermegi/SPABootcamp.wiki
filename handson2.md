@@ -1,6 +1,6 @@
 # 2. A first controller and view
 
-* Checkout branch afterhandson1
+* Checkout branch startpuntlab2
 * In layout.cshtml we link the app with our template:
 
 ```
