@@ -203,47 +203,43 @@ eventplanner.factory('reservatieSvc', function($http, $q) {
 * ok, this works, now we want to save our changes:
 
 ```
-	detailsEvenementOpslaan: function(evenement) {
-		$http.post("/api/Reservatie/OmschrijvingAanpassen", evenement)
-			.success(function () { })
-			.error(function() {
-				alert("someting went wrong");
-		});
-	}
-		
-    $scope.detailEvenementOpslaan = function (evenement) {
-        reservatieSvc.detailsEvenementOpslaan(evenement);
+    $scope.detailEvenementOpslaan = function() {
+        reservatieSvc.detailsEvenementOpslaan($scope.evenement);
     };
 ```
 
 ```
-	[HttpPost]
-	public ActionResult OmschrijvingAanpassen(BasisDataReservatieAanpassenCommand command)
-	{
-		using (var ctx = new EvenementEntities())
-		{
-			var evenement = (from e in ctx.Evenementen
-							  where e.Id == command.Id
-							  select e).Single();
-			var reservatieData =
-				ctx.Periodes.Where(p => p.EvenementId == evenement.Id).SelectMany(p => p.Dagen).Select(d => d.Datum).ToList();
-
-			if (!ModelState.IsValid)
-			{
-				return new HttpStatusCodeResult(HttpStatusCode.NotAcceptable);
-			}
-
-			evenement.Omschrijving = command.Omschrijving;
-			evenement.MuziekVergunning = command.MuziekVergunning; // deze prop moet veranderd worden
-
-			ctx.SaveChanges();
-
-			return new HttpStatusCodeResult(HttpStatusCode.Accepted);
-		}
-	}
+eventplanner.factory('reservatieSvc', function($http, $q) {
+    return {
+        getReservatieData: function (evenementId) {
+            var dfd = $q.defer();
+            $http.get('/api/Reservatie/GetReservatieData', { params: { EvenementId: evenementId } })
+                .success(dfd.resolve)
+                .error(function () {
+                    alert('something went wrong!');
+                });
+            return dfd.promise;
+        },
+        detailsEvenementOpslaan: function (evenement) {
+            $http.post("/api/Reservatie/OmschrijvingAanpassen", evenement)
+                .success(function() {
+                    alert('changes saved succesfully');
+                })
+                .error(function () {
+                    alert("something went wrong");
+                });
+        }
+    }
+});
 ```
 
-* This works as well, but it would be nice if we'd get a nice toastr message instead of the JavaScript alert:
+* When you now try and alter the omschrijving of an evenement and save this, you will see, after a refresh, nothing really changed. If you place a breakpoint in the MVC action, you will notice this ation gets hit, but if you look at the Omschrijving property, it still holds the old data. That is because we don't use ng-model for our omschrijving:
+
+```
+<textarea class="form-control" rows="10" ng-model="evenement.omschrijving"></textarea>
+```
+
+* This now works as well, but it would be nice if we'd get a nice toastr message instead of the JavaScript alert:
 
 ```
 eventplanner.value('toastr', toastr);
@@ -277,9 +273,35 @@ eventplanner.factory('notifier', function (toastr) {
 ```
 
 * Now we can use notifer everywhere instead of alert.
+
+```
+eventplanner.factory('reservatieSvc', function($http, $q, notifier) {
+    return {
+        getReservatieData: function (evenementId) {
+            var dfd = $q.defer();
+            $http.get('/api/Reservatie/GetReservatieData', { params: { EvenementId: evenementId } })
+                .success(dfd.resolve)
+                .error(function () {
+                    notifier.error('something went wrong!');
+                });
+            return dfd.promise;
+        },
+        detailsEvenementOpslaan: function (evenement) {
+            $http.post("/api/Reservatie/OmschrijvingAanpassen", evenement)
+                .success(function() {
+                    notifier.notify('changes saved succesfully');
+                })
+                .error(function () {
+                    notifier.error("something went wrong");
+                });
+        }
+    }
+});
+```
+
 * There's one more problem:FOUC (flash of unstyled content). Let's get rid of this: 
 
-* Add a custom.less file with in it:
+* Add a custom.css file with in it:
 
 ```
 [ng\:cloak], [ng-cloak], .ng-cloak {
@@ -287,6 +309,7 @@ eventplanner.factory('notifier', function (toastr) {
 }
 ```
 
+* Add this file in the header of your _Layout.cshtml file.
 * And now use the ng-cloak attribute at 'smart' places.
 
 * we can also remove the last remaining input type hidden, since this data is present on our model.
