@@ -105,12 +105,12 @@ eventplanner.controller('DetailEvenementCtrl', function ($scope) {
     $scope.init = function(evenementId) {
         $http.get('/api/Reservatie/GetReservatieData', { params: { EvenementId: evenementId } })
             .success(function (data) {
-                $scope.evenement = data.Evenement;
+                $scope.evenement = data.evenement;
             })
             .error(function() {
                 alert("something went wrong");
         });
-    }
+    };
 ```
 
 * This gives no results, since we use different casing in our JavaScript and .Net code. To solve this, we add the following to the WebApiConfig.Register method:
