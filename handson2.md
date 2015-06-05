@@ -113,10 +113,10 @@ eventplanner.controller('DetailEvenementCtrl', function ($scope) {
     };
 ```
 
-* This gives no results, since we use different casing in our JavaScript and .Net code. To solve this, we add the following to the WebApiConfig.Register method:
+* This gives no results, since we use different casing in our JavaScript and .Net code. To solve this, we add the following to the Global.asax file:
 
 ```
-	config.Formatters.JsonFormatter.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
+GlobalConfiguration.Configuration.Formatters.JsonFormatter.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
 ````
 
 * This gives a better result. Now we only need to alter our reservatiedata.
