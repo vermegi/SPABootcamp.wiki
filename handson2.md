@@ -122,20 +122,6 @@ GlobalConfiguration.Configuration.Formatters.JsonFormatter.SerializerSettings.Co
 * This gives a better result. Now we only need to alter our reservatiedata.
 
 ```
-    $scope.init = function(evenementId) {
-        $http.get('/api/Reservatie/GetReservatieData', { params: { EvenementId: evenementId } })
-            .success(function (data) {
-                $scope.evenement = data.evenement;
-                $scope.reservatieData = data.reservatieData;
-            })
-            .error(function (err) {
-            debugger;
-                alert('something went wrong!');
-            });
-    };
-```
-
-```
 <div ng-controller="detailEvenementCtrl" ng-init="init(@Model)">
     <h1>{{evenement.titel}}</h1>
     <div class="well">
