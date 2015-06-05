@@ -1,5 +1,6 @@
 #3. About scope
 
+* Chackout branch startpuntlab3
 * Take a look at:
 
 ```
@@ -27,12 +28,12 @@ We will now only show the bottom part of the detail page once the user clicks a 
 * In detail.cshtml:
 
 ```
-<div class="well" ng-cloak>
+<div class="well">
 	<h2>Dagen</h2>
-	<ul ng-repeat="reservatieDatum in evenement.reservatieData track by $index">
+	<ul ng-repeat="reservatieDatum in reservatieData track by $index">
 		<li>{{reservatieDatum | date : 'dd-MM-yyyy'}}</li>
 	</ul>
-	<button type="button" class="btn btn-default" ng-click="$parent.nieuwePeriodeToevoegenVisibility.visible = true" ng-show="!$parent.nieuwePeriodeToevoegenVisibility.visible"><i class="glyphicon glyphicon-plus"></i> Nieuwe periode toevoegen</button>
+	<button type="button" class="btn btn-default" ng-click="nieuwePeriodeToevoegenVisibility.visible = true" ng-show="!nieuwePeriodeToevoegenVisibility.visible"><i class="glyphicon glyphicon-plus"></i> Nieuwe periode toevoegen</button>
 </div>
 ```
 
@@ -55,9 +56,10 @@ eventplanner.controller('ReservatieDetailCtrl', function ($scope) {
 * On the periode-div: 
 
 ```
-<div class="well" ng-show="$parent.nieuwePeriodeToevoegenVisibility.visible">
+<div class="well" ng-show="nieuwePeriodeToevoegenVisibility.visible">
 ```
 
+* Try this out, it will show the bottom div only once the button is clicked.
 * If you're using Chrome you can install the Batarang-stable plugin, to get a sense of what's on your scope.
 
 * On the periode-div you can now create a new controller and databind every field to a property of the 'nieuwereservatie' model on your scope. Also, when we click the button, we're going to use the nieuweReservatie to get possible overlap from our service (try this for yourself first):
