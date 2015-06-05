@@ -485,6 +485,34 @@ eventplanner.controller('ReservatiesCtrl', function ($scope, reservatieSvc) {
 ng-change="callServer()"
 ```
 
+## Create a custom directive
+
+* Now let's create a custom directive. This can be done with the directive function:
+
+```
+eventplanner.directive('evenementheader', function() {
+    return {
+        scope: {
+            evenementInfo: '=info'
+        },
+        template: '{{evenementInfo.titel}} ({{evenementInfo.eigenaar}})'
+    };
+});
+```
+
+* You can now use this on the detail page:
+
+```
+        <h1>
+            <evenementheader info="evenement"></evenementheader>
+        </h1>
+```
+
+* And in the table:
+
+```
+<td><a href="/reservatie/Detail/{{row.id}}"><evenementheader info="row"></evenementheader></a></td>
+```
 
 
 
