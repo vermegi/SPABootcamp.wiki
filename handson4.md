@@ -1,4 +1,5 @@
 # 4. directives
+## ng-checked
 
 * checkout startpuntlab4
 * Directives are markers you can put on a DOM element, which let you add specific behaviour. We'll start with a simple build-in directive ng-checked:
@@ -17,6 +18,8 @@
 ```
 
 * take a look what this does at runtime.
+
+## datepickers with bootstrap
 
 * Our datetime pickers don't really look like a datetime picker. For this we'll start using some directives from the angular ui bootstrap library: https://angular-ui.github.io/bootstrap/. 
 
@@ -178,6 +181,42 @@ eventplanner.run(function($rootScope) {
 });
 ```
 
+* But now you will notice another problem. You can open each calendar once, but not twice. The problem has to do with how angular handles scope. In AngularJS, a child scope normally prototypically inherits from its parent scope. If you look at your scope with batarang, you will notice that once a calendar closes, this creates a new calendarTotOpened or calendarVanOpened on the PeriodeCtrl. That's not right. 
+* To fix this, you can explicitly indicate you want to use the calendar on the rootscope:
+
+```
+<input type="text" class="form-control" datepicker-popup="dd-MM-yyyy" ng-model="nieuwereservatie.eindDatumPeriode" is-open="$parent.$parent.calendarTotOpened" close-text="Close"
+			   ng-click="openCalendar($event, 'calendarTotOpened')" />
+```
+
+* But this is actually not so clean. Suppose you add another controller to your hierarchy, this will break your datepickers. A better way of dealing with this, is by using an object for holding the info of opened calendars:
+
+```
+        <div class="form-group">
+            <label>Van:</label>
+            <p class=" input-group">
+                <input type="text" class="form-control" datepicker-popup="dd-MM-yyyy" ng-model="nieuwereservatie.beginDatumPeriode" is-open="calendarVan.opened" close-text="Close"
+                       ng-click="openCalendar($event, 'calendarVan')" />
+                <span class="input-group-btn">
+                    <button type="button" class="btn btn-default" ng-click="openCalendar($event, 'calendarVan')"><i class="glyphicon glyphicon-calendar"></i></button>
+                </span>
+            </p>
+```
+
+```
+eventplanner.run(function ($rootScope) {
+    $rootScope.openCalendar = function ($event, calendar) {
+        $event.preventDefault();
+        $event.stopPropagation();
+
+        $rootScope[calendar] = {};
+        $rootScope[calendar].opened = true;
+    };
+});
+```
+
+## autocomplete with bootstrap
+
 * Another cool directive you will find in bootstrap ui, is the typeahead directive. We will use this to start looking for straten:
 
 ```
@@ -294,29 +333,31 @@ eventplanner.controller('StratenCtrl', function ($scope, $http) {
 * You can now turn the datepickers on the Home/Index page to angular datepickers as well:
 
 ```
-<div class="well">
-	<div class="row">
-		<div class="col-md-6">
-			<div class="input-group">
-				<input type="text" ng-model="DatumVan" class="form-control" datepicker-popup="dd-MM-yyyy" is-open="OpenedVan"
-					   close-text="Sluiten" ng-click="openCalendar($event, 'OpenedVan')" ng-blur="Close();" />
-				<span class="input-group-btn">
-					<button type="button" class="btn btn-default" ng-click="openCalendar($event, 'OpenedVan')"><i class="glyphicon glyphicon-calendar"></i></button>
-				</span>
-			</div>
-		</div>
-		<div class="col-md-6">
-			<div class="input-group">
-				<input type="text" ng-model="DatumTot" class="form-control" datepicker-popup="dd-MM-yyyy" is-open="OpenedTot"
-					   close-text="Sluiten" ng-click="openCalendar($event, 'OpenedTot')" ng-blur="Close();" />
-				<span class="input-group-btn">
-					<button type="button" class="btn btn-default" ng-click="openCalendar($event, 'OpenedTot')"><i class="glyphicon glyphicon-calendar"></i></button>
-				</span>
-			</div>
-		</div>
-	</div>
-</div>
+    <div class="well">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input type="text" ng-model="datumVan" class="form-control" datepicker-popup="dd-MM-yyyy" is-open="van.opened"
+                           close-text="Sluiten" ng-click="openCalendar($event, 'van')" ng-blur="Close();" ng-change="callServer()" />
+                    <span class="input-group-btn">
+                        <button type="button" class="btn btn-default" ng-click="openCalendar($event, 'van')"><i class="glyphicon glyphicon-calendar"></i></button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input type="text" ng-model="datumTot" class="form-control" datepicker-popup="dd-MM-yyyy" is-open="tot.opened"
+                           close-text="Sluiten" ng-click="openCalendar($event, 'tot')" ng-blur="Close();" ng-change="callServer()" />
+                    <span class="input-group-btn">
+                        <button type="button" class="btn btn-default" ng-click="openCalendar($event, 'tot')"><i class="glyphicon glyphicon-calendar"></i></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
 ```
+
+## A table with smart-table
 
 * Now, let's add one more directive. Our listpage loads all our events at once, it would be nicer if we had a grid that can page and do all other sorts of fancy stuff. For this we will add smart-table (http://lorenzofox3.github.io/smart-table-website/):
 
@@ -441,9 +482,8 @@ eventplanner.controller('ReservatiesCtrl', function ($scope, reservatieSvc) {
 * Once a date changes in the datepickers we want to see the new data in our table:
 
 ```
-ng-change="callServer();"
+ng-change="callServer()"
 ```
-
 
 
 
