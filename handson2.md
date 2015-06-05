@@ -299,6 +299,7 @@ eventplanner.factory('reservatieSvc', function($http, $q, notifier) {
 });
 ```
 
+* You can now also remove the default evenement data we added at the beginning.
 * There's one more problem:FOUC (flash of unstyled content). Let's get rid of this: 
 
 * Add a custom.css file with in it:
@@ -310,7 +311,7 @@ eventplanner.factory('reservatieSvc', function($http, $q, notifier) {
 ```
 
 * Add this file in the header of your _Layout.cshtml file.
-* And now use the ng-cloak attribute at 'smart' places.
+* And now use the ng-cloak attribute at 'smart' places. Play around with this and see the results.
 
 * we can also remove the last remaining input type hidden, since this data is present on our model.
 
