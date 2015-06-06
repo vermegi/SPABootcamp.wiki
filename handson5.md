@@ -1,4 +1,4 @@
-#4. Routing
+#5. Routing
 
 * We will now add routing between our list and details page. For this add the angular-route module:
 
