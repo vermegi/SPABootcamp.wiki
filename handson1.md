@@ -1,4 +1,4 @@
-# 1. Simpele hello world setup in Angular
+# 1. Simple hello world setup in Angular
 
 * perform all git steps:
 
