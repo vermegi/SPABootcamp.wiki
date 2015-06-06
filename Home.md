@@ -2,7 +2,7 @@
 
 This wiki contains all steps for the hands on exercises. 
 
-* [Hands on 1](handson1)
+* [Hands on 1](1. Simpele hello world setup in Angular)
 * [Hands on 2](handson2)
 * [Hands on 3](handson3)
 * [Hands on 4](handson4)
