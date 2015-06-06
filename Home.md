@@ -2,7 +2,7 @@
 
 This wiki contains all steps for the hands on exercises. 
 
-* [1. Simpele hello world setup in Angular](handson1)
+* [1. Simple hello world setup in Angular](handson1)
 * [2. A first controller and view](handson2)
 * [3. About scope](handson3)
 * [4. directives](handson4)
