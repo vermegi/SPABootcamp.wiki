@@ -140,7 +140,7 @@ GlobalConfiguration.Configuration.Formatters.JsonFormatter.SerializerSettings.Co
             <input type="checkbox" ng-model="evenement.muziekVergunning" />
             <span>Muziek?</span>
         </div>
-        <button type="submit" class="btn btn-success" ng-click="detailEvenementOpslaan">Omschrijving opslaan</button>
+        <button type="submit" class="btn btn-success" ng-click="detailEvenementOpslaan()">Omschrijving opslaan</button>
     </div>
 
     <div class="well">
