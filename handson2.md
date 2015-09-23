@@ -122,7 +122,7 @@ GlobalConfiguration.Configuration.Formatters.JsonFormatter.SerializerSettings.Co
 * This gives a better result. Now we only need to alter our reservatiedata.
 
 ```
-<div ng-controller="detailEvenementCtrl" ng-init="init(@Model)">
+<div ng-controller="DetailEvenementCtrl" ng-init="init(@Model)">
     <h1>{{evenement.titel}}</h1>
     <div class="well">
         <h2>Detail</h2>
