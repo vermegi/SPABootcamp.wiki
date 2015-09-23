@@ -4,7 +4,7 @@ Untill now we have written all of our javascript code in 1 js file. Once your ap
 
 * Checkout branch startpuntlab6
 
-* One way of organizing your angular files is by having 1 file for your app (app.js), 1 for all your controllers (controllers.js), 1 for all your services (services.js), 1 for your directives. Split up your angular code in these 3 files. Once you've done this, you can delete the eventplanner.js file.
+* One way of organizing your angular files is by having 1 file for your app (app.js), 1 for all your controllers (controllers.js), 1 for all your services (services.js), 1 for your directives (directives.js). Split up your angular code in these 4 files. Once you've done this, you can delete the eventplanner.js file.
 
 * If you now run the eventplanner application, you will notice it is broken. Why, because we included eventplanner.js in our _layout.cshtml file, while we now have all the angular functionality divided across multiple files. We can fix this by adding script tags per file, but there's a better way we can use, by using gulp.
 
