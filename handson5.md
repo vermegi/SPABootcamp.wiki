@@ -84,15 +84,17 @@ $routeProvider
 ```
 
 * Now create a evenement.html page in your partials folder with all the content of the Detail.cshtm page (without the top @ part).
-* Last thing will be changing the init function:
-
+* Last thing will be changing the init function to use the parameters present in the route:
 ```
 <div ng-controller="DetailEvenementCtrl" ng-init="init()" ng-cloak>
 ```
-
+* Add and use the routeParams service to get the values:
+```
+eventplanner.controller('DetailEvenementCtrl', function($scope, $routeParams, reservatieSvc) {
+```
 ```
 $scope.init = function () {
-	reservatieSvc.getReservatieData($scope.evenementId)
+	reservatieSvc.getReservatieData($routeParams.evenementId)
 		.then(function(data) {
 			$scope.evenement = data.evenement;
 			$scope.reservatieData = data.reservatieData;
