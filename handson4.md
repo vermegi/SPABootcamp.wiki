@@ -417,7 +417,7 @@ var eventplanner = angular.module("EventPlanner", ['ui.bootstrap', 'smart-table'
 
                 <tr ng-repeat="row in rowCollection">
                     <td>{{row.reservatiedatum | date : 'dd-MM-yyyy'}}</td>
-                    <td><a href="reservatie/Detail/{{row.id}}">{{row.titel}}</a></td>
+                    <td><a href="/Reservatie/Detail/{{row.id}}">{{row.titel}}</a></td>
                     <td>{{row.straten}}</td>
                     <td>{{row.eigenaar}}</td>
                     <td>{{row.datumBeslissing | date : 'dd-MM-yyyy'}}</td>
@@ -518,7 +518,7 @@ eventplanner.directive('evenementheader', function() {
 * And in the table:
 
 ```
-<td><a href="/reservatie/Detail/{{row.id}}"><evenementheader info="row"></evenementheader></a></td>
+<td><a href="/Reservatie/Detail/{{row.id}}"><evenementheader info="row"></evenementheader></a></td>
 ```
 
 
