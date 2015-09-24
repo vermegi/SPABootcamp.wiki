@@ -59,10 +59,11 @@ Press tab to list possible options.
 
 
 * We can now add tasks to our gulp file that can run the tests we will start adding later on.
-* We will use th gulp-karma plugin:
+* We will use the gulp-karma plugin, angular-mocks is also needed:
 
 ```
 npm install gulp-karma --save-dev
+bower install angular-mocks -save-dev
 ```
 
 ```
